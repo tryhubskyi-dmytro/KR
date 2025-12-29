@@ -1,0 +1,18 @@
+version: "3.9"
+
+services:
+  server:
+    build: ./server
+    container_name: collatz_server
+    ports:
+      - "9000:9000"
+
+  client:
+    build: ./client
+    container_name: collatz_client
+    environment:
+      SERVER_HOST: server
+      SERVER_PORT: 9000
+      COLLATZ_COUNT: 100000
+    depends_on:
+      - server
